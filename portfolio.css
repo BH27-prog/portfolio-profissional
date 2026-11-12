@@ -125,7 +125,7 @@ h1 {
 
 .subtitle-name {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.7);
     text-transform: uppercase;
     letter-spacing: 4px;
     margin-bottom: 40px;
@@ -212,34 +212,32 @@ h1 {
         display: none;
     }
 }
-/* --- INDICADOR DE ROLAGEM --- */
+
 .scroll-indicator {
-    text-decoration: none; /* Garante que não fique sublinhado */
+    text-decoration: none;
     font-size: 11px;
     letter-spacing: 3px;
-    color: rgba(255, 255, 255, 0.4);
-    display: inline-flex; /* Mudado para inline-flex para o link respeitar o tamanho do texto */
+    color: rgba(255, 255, 255, 0.7);
+    display: inline-flex;
     align-items: center;
     gap: 8px;
     font-weight: bold;
     text-transform: uppercase;
     margin-top: 40px;
-    cursor: pointer; /* Faz o cursor virar a mãozinha de clique */
+    cursor: pointer;
 }
 
 .arrow-down {
     font-size: 14px;
-    animation: bounce 2s infinite; /* Faz a seta pular infinitamente */
+    animation: bounce 2s infinite;
 }
 
-/* Animação de pulo para a seta */
 @keyframes bounce {
     0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
     40% { transform: translateY(-4px); }
     60% { transform: translateY(-2px); }
 }
 
-/* Centraliza no celular */
 @media (max-width: 900px) {
     .scroll-indicator {
         justify-content: center;
