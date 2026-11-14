@@ -102,3 +102,20 @@ window.addEventListener('DOMContentLoaded', () => {
         rightContent.style.transform = 'scale(1)';
     }, 100);
 });
+
+const observerOptions = {
+    threshold: 0.15
+};
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.reveal').forEach(element => {
+    revealObserver.observe(element);
+});
