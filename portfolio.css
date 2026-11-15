@@ -155,12 +155,18 @@ h1 {
 
 .lang-badge {
     position: absolute;
-    left: -40px;
-    top: 45%;
+    left: -90px;
+    top: 15%;
     font-size: 11px;
-    letter-spacing: 2px;
-    color: rgba(255, 255, 255, 0.5);
-    transform: rotate(-90deg);
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.85);
+    background-color: rgba(25, 3, 3, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 8px 18px;
+    border-radius: 50px;
+    backdrop-filter: blur(6px);
+    z-index: 10;
 }
 
 .image-container {
@@ -176,7 +182,6 @@ h1 {
 }
 
 .image-container::before {
-    content: '';
     position: absolute;
     top: -10px;
     left: -10px;
@@ -376,5 +381,115 @@ main {
     }
     .objetivo-right {
         width: 100%;
+    }
+}
+
+.section-competencias {
+    padding: 150px 80px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.competencias-container {
+    max-width: 1400px;
+    width: 100%;
+}
+
+.competencias-header {
+    margin-bottom: 50px;
+}
+
+.competencias-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.competencias-subtitle {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.65);
+    max-width: 600px;
+    line-height: 1.5;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.skill-card {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 32px;
+    transition: border-color 0.3s, background-color 0.3s, transform 0.3s;
+}
+
+.skill-card:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateY(-3px);
+}
+
+.skill-card.full-width {
+    grid-column: span 2;
+}
+
+.card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 22px;
+}
+
+.tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 7px 14px;
+    border-radius: 6px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.skill-tag:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+@media (max-width: 900px) {
+    .section-competencias {
+        padding: 70px 20px;
+    }
+    .competencias-title {
+        font-size: 34px;
+    }
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+    .skill-card.full-width {
+        grid-column: span 1;
     }
 }
