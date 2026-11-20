@@ -493,3 +493,99 @@ main {
         grid-column: span 1;
     }
 }
+
+.section-formacao {
+    min-height: 100vh;
+    padding: 120px 80px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.formacao-container {
+    max-width: 1400px;
+    width: 100%;
+}
+
+.formacao-header {
+    margin-bottom: 60px;
+}
+
+.formacao-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: #ffffff;
+}
+
+.timeline {
+    position: relative;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    margin-left: 6px;
+    padding-left: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -39.5px;
+    top: 4px;
+    width: 8px;
+    height: 8px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 700;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.timeline-item h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+@media (max-width: 900px) {
+    .section-formacao {
+        padding: 80px 20px;
+    }
+    .formacao-title {
+        font-size: 34px;
+    }
+    .timeline {
+        padding-left: 25px;
+        gap: 40px;
+    }
+    .timeline-dot {
+        left: -29.5px;
+    }
+    .timeline-item h3 {
+        font-size: 19px;
+    }
+}
