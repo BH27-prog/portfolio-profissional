@@ -589,3 +589,106 @@ main {
         font-size: 19px;
     }
 }
+
+.section-cursos {
+    min-height: 100vh;
+    padding: 120px 80px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cursos-container {
+    max-width: 1400px;
+    width: 100%;
+}
+
+.cursos-header {
+    margin-bottom: 55px;
+}
+
+.cursos-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: #ffffff;
+}
+
+.cursos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.curso-card {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 36px 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: border-color 0.3s, background-color 0.3s, transform 0.3s;
+}
+
+.curso-card:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateY(-3px);
+}
+
+.curso-icon-box{
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.curso-info h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.curso-instituicao {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 16px;
+}
+
+.curso-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 700;
+    text-transform: uppercase;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .section-cursos {
+        padding: 80px 20px;
+    }
+    .cursos-title {
+        font-size: 34px;
+    }
+    .cursos-grid {
+        grid-template-columns: 1fr;
+    }
+    .curso-card {
+        padding: 26px 20px;
+    }
+}
