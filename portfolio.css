@@ -692,3 +692,106 @@ main {
         padding: 26px 20px;
     }
 }
+
+.section-qualificacoes {
+    min-height: 100vh;
+    padding: 120px 80px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.qualificacoes-container {
+    max-width: 1400px;
+    width: 100%;
+}
+
+.qualificacoes-header {
+    margin-bottom: 50px;
+}
+
+.qualificacoes-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.qualificacoes-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.65);
+    max-width: 550px;
+    line-height: 1.5;
+}
+
+.qualificacoes-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.qualificacao-item {
+    padding: 40px 36px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background color 0.3s ease;
+}
+
+.qualificacao-item:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.qualificacao-item:last-child {
+    border-right: none;
+}
+
+.qualificacao-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.25);
+    display: block;
+    margin-bottom: 24px;
+}
+
+.qualificacao-item h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+.qualificacao-item p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .section-qualificacoes {
+        padding: 80px 20px;
+    }
+    .qualificacoes-title {
+        font-size: 34px;
+    }
+    .qualificacoes-box {
+        grid-template-columns: 1fr;
+    }
+    .qualificacao-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 30px 24px;
+    }
+    .qualificacal-item:last-child {
+        border-bottom: none;
+    }
+}
