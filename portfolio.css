@@ -225,14 +225,21 @@ h1 {
     text-decoration: none;
     font-size: 11px;
     letter-spacing: 3px;
-    color: rgba(255, 255, 255, 0.7);
-    display: inline-flex;
+    color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
     align-items: center;
+    width: 100%;
     gap: 8px;
     font-weight: bold;
     text-transform: uppercase;
-    margin-top: 40px;
+    margin-top: 50px;
     cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.scroll-indicator:hover {
+    color: #ffffff;
 }
 
 .arrow-down {
@@ -794,4 +801,10 @@ main {
     .qualificacal-item:last-child {
         border-bottom: none;
     }
+}
+
+section .scroll-indicator .arrow-down {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
 }
