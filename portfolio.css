@@ -1015,3 +1015,14 @@ section .scroll-indicator .arrow-down {
         font-size: 11px;
     }
 }
+
+@media (max-width: 900px) {
+    main {
+        padding-bottom: 140px;
+    }
+
+    .section-bottom {
+        padding-top: 80px;
+        padding-bottom: 140px;
+    }
+}
