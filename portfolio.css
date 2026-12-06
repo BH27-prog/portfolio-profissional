@@ -269,7 +269,8 @@ main {
     padding: 80px 80px;
     width: 100%;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
 }
 
 .reveal {
@@ -1010,12 +1011,5 @@ section .scroll-indicator .arrow-down {
 
     nav ul li a {
         font-size: 11px;
-    }
-}
-
-@media (max-width: 900px) {
-    .section-objetivo {
-        flex-direction: column;
-        align-items: center;
     }
 }
