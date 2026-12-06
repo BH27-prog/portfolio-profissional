@@ -264,12 +264,14 @@ main {
 }
 
 .section-objetivo {
+    min-height: 100vh;
     padding-top: 120px;
     padding-bottom: 120px;
     padding: 80px 80px;
     width: 100%;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
 }
 
