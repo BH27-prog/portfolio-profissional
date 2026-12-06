@@ -119,3 +119,29 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 document.querySelectorAll('.reveal').forEach(element => {
     revealObserver.observe(element);
 });
+
+window.addEventListener('DOMContentLoaded', () => {
+    const campoCelular = document.getElementById('celular-protegido');
+    if (campoCelular) {
+        const codigoPais = "55";
+        const ddd = "11";
+        const prefixo = "97079";
+        const sufixo = "8339";
+
+        campoCelular.textContent = `+${codigoPais} (${ddd}) ${prefixo}-${sufixo}`;
+    }
+
+    const usuario = "brunohenriquelanzoni254";
+    const dominio = "gmail.com";
+    const emailCompleto = `${usuario}@${dominio}`;
+
+    const campoEmail = document.getElementById('email-protegido');
+    if (campoEmail) {
+        campoEmail.innerHTML = `${usuario}<wbr>@${dominio}`;
+    }
+
+    const btnEmail = document.getElementById('btn-email-protegido');
+    if (btnEmail) {
+        btnEmail.href = `https://google.com${emailCompleto}`;
+    }    
+});
