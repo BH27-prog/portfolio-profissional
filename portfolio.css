@@ -831,7 +831,7 @@ section .scroll-indicator .arrow-down {
     background: linear-gradient(135deg, rgba(135, 28, 28, 0.55) 0%, rgba(55, 10, 10, 0.75) 100%);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 24px;
-    padding: 64px;
+    padding: 48px 56px;
     backdrop-filter: blur(10px);
 }
 
@@ -858,8 +858,8 @@ section .scroll-indicator .arrow-down {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    margin-top: 32px;
-    margin-bottom: 56px;
+    margin-top: 24px;
+    margin-bottom: 28px;
 }
 
 .btn-contato-primary {
@@ -902,45 +902,6 @@ section .scroll-indicator .arrow-down {
     background-color: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 255, 255, 0.35);
     transform: translateY(-2px);
-}
-
-.contato-info-box {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    background-color: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    overflow: hidden;
-}
-
-.contato-info-item {
-    padding: 26px 30px;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.contato-info-item:last-child {
-    border-right: none;
-}
-
-.contato-info-item small {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    color: rgba(255, 255, 255, 0.45);
-    font-weight: 700;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-}
-
-.contato-info-item p {
-    font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    color: #ffffff;
-    overflow-wrap: normal;
 }
 
 .portfolio-footer {
@@ -1026,5 +987,125 @@ section .scroll-indicator .arrow-down {
         min-height: 100vh;
         padding-top: 80px;
         padding-bottom: 140px;
+    }
+}
+
+.contato-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 0px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 32px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: rgba(255, 255, 255, 0.45);
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.btn-submit {
+    border: none;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.form-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    display: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+}
+
+.form-status.sucesso {
+    display: block;
+    background-color: rgba(46, 204, 113, 0.15);
+    border: 1px solid rgba(46, 204, 113, 0.4);
+    color: #a3f7bf;
+}
+
+.form-status.erro {
+    display: block;
+    background-color: rgba(231, 76, 60, 0.15);
+    border: 1px solid rgba(231, 76, 60, 0.4);
+    color: #ffb3ab;
+}
+
+@media (max-width: 900px) {
+    .contato-form {
+        padding: 22px 18px;
+    }
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    .btn-submit {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+
+.btn-whatsapp {
+    cursor: pointer;
+    padding: 13px 26px;
+}
+
+@media (max-width: 900px) {
+    .form-actions {
+        flex-direction: column;
+    }
+    .btn-whatsapp {
+        width: 100%;
+        justify-content: center;
     }
 }

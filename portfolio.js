@@ -145,3 +145,70 @@ window.addEventListener('DOMContentLoaded', () => {
         btnEmail.href = `https://google.com${emailCompleto}`;
     }    
 });
+
+const formContato = document.getElementById('form-contato');
+const formStatus = document.getElementById('form-status');
+const btnEnviar = document.getElementById('btn-enviar-form');
+
+if (formContato) {
+    formContato.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const textoOriginal = btnEnviar.innerHTML;
+        btnEnviar.innerHTML = 'Enviando...';
+        btnEnviar.disabled = true;
+        formStatus.className = 'form-status';
+        formStatus.style.display = 'none';
+
+        const formData = new FormData(formContato);
+
+        try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+
+            if (data.success) {
+                formStatus.textContent = '✓ Mensagem enviada com sucesso! Responderei em breve.';
+                formStatus.classList.add('sucesso');
+                formContato.reset();
+            } else {
+                formStatus.textContent = '✕ Não foi possível enviar. Tente novamente ou use o e-mail abaixo.';
+                formStatus.classList.add('erro');
+            }
+        } catch (error) {
+            formStatus.textContent = '✕ Erro de conexão. Verifique sua internet e tente novamente.';
+            formStatus.classList.add('erro');
+        } finally {
+            btnEnviar.innerHTML = textoOriginal;
+            btnEnviar.disabled = false;
+        }
+    });
+}
+
+const btnWhatsapp = document.getElementById('btn-enviar-whatsapp');
+
+if (btnWhatsapp) {
+    btnWhatsapp.addEventListener('click', () => {
+        const emailVisitante = document.getElementById('email').value.trim();
+        const assunto = document.getElementById('subject').value.trim();
+        const mensagem = document.getElementById('message').value.trim();
+
+        if (!assunto || !mensagem) {
+            formStatus.textContent = '⚠ Preencha pelo menos o Tema e a Mensagem antes de abrir o WhatsApp.';
+            formStatus.className = 'form-status erro';
+            return;
+        }
+
+        const numeroOculto = "55" + "11" + "97079" + "8339";
+        
+        let textoFormatado = `Olá Bruno! Vim pelo seu portfólio.\n\n*Assunto:* ${assunto}\n*Mensagem:* ${mensagem}`;
+        if (emailVisitante) {
+            textoFormatado += `\n*Meu e-mail:* ${emailVisitante}`;
+        }
+
+        const urlWhatsapp = `https://wa.me/${numeroOculto}?text=${encodeURIComponent(textoFormatado)}`;
+        window.open(urlWhatsapp, '_blank');
+    });
+}
